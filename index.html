@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast Typing: Uji Kecepatan Mengetik Anda</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Fast Typing Challenge</h1>
+        <div class="result-box" id="resultBox">
+            <p>Kecepatan Anda:</p>
+            <div class="result-detail">
+                <span id="wpsDisplay">0</span>
+                <span class="unit">kata/detik</span>
+            </div>
+            <button class="btn" onclick="startTest()">Coba Lagi</button>
+        </div>
+
+        <div class="typing-area" id="typingArea">
+            <div id="quoteDisplay" class="quote-display"></div>
+            <textarea id="quoteInput" class="quote-input" placeholder="Ketik kalimat di atas secepat mungkin..." autofocus></textarea>
+            <div class="timer-display">
+                ⏱️ Waktu: <span id="timer">0.00</span>s
+            </div>
+        </div>
+
+        <button class="btn start-btn" id="startBtn" onclick="startTest()">Mulai Tes!</button>
+    </div>
+
+    <footer>
+        <p>Aplikasi Uji Ketik oleh Gemini AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+/* Import Font */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+:root {
+    --primary-color: #3f51b5; /* Biru Indigo */
+    --secondary-color: #ff9800; /* Oranye */
+    --background-color: #f4f7f8;
+    --text-color: #333;
+    --error-color: #e91e63; /* Merah Muda */
+    --success-color: #4caf50; /* Hijau */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    transition: background-color 0.3s;
+}
+
+/* --- Container Utama --- */
+.container {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    max-width: 800px;
+    width: 100%;
+    text-align: center;
+}
+
+h1 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+/* --- Area Pengetikan --- */
+.typing-area {
+    display: none; /* Disembunyikan saat aplikasi pertama kali dimuat */
+    margin-top: 20px;
+}
+
+.quote-display {
+    font-family: 'Roboto Mono', monospace; /* Font Monospace untuk teks */
+    font-size: 1.5em;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    padding: 20px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    text-align: left;
+    background-color: #fcfcfc;
+    min-height: 90px;
+    user-select: none; /* Mencegah seleksi teks */
+    white-space: pre-wrap; /* Memastikan teks terpecah baris jika panjang */
+}
+
+/* Penanda Karakter */
+.correct {
+    color: var(--success-color);
+}
+
+.incorrect {
+    color: white;
+    background-color: var(--error-color);
+    border-radius: 2px;
+    padding: 0 1px;
+    box-shadow: 0 0 5px var(--error-color);
+}
+
+.current {
+    border-bottom: 2px solid var(--secondary-color);
+    transition: border-bottom 0.1s;
+}
+
+.quote-input {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    font-size: 1.2em;
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+    resize: none;
+    font-family: 'Roboto Mono', monospace;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.quote-input:focus {
+    outline: none;
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.5);
+}
+
+/* --- Tombol dan Timer --- */
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1.1em;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.1s;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+.btn:hover {
+    background-color: #303f9f;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.timer-display {
+    margin-top: 15px;
+    font-size: 1.2em;
+    color: #555;
+    font-weight: 700;
+}
+
+#timer {
+    color: var(--error-color);
+}
+
+/* --- Kotak Hasil --- */
+.result-box {
+    display: none; /* Disembunyikan sampai tes selesai */
+    padding: 30px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.result-box p {
+    font-size: 1.4em;
+    margin-bottom: 10px;
+}
+
+.result-detail {
+    margin-bottom: 20px;
+}
+
+#wpsDisplay {
+    font-size: 3em;
+    font-weight: 700;
+    color: var(--secondary-color);
+    font-family: 'Roboto Mono', monospace;
+}
+
+.unit {
+    font-size: 1.2em;
+    margin-left: 5px;
+}
+
+/* --- Footer --- */
+footer {
+    margin-top: 30px;
+    color: #999;
+    font-size: 0.8em;
+}
+
+/* Animasi */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsif */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    .quote-display {
+        font-size: 1.2em;
+    }
+    #wpsDisplay {
+        font-size: 2.5em;
+    }
+}
